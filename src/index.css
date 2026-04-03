@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-twc-blue: #0f204b;
+  --color-twc-purple: #1e133c;
+  --color-twc-orange: #a83d28;
+  --color-twc-yellow: #f5b700;
+  --color-twc-gray: #1b1b1b;
+  
+  --spacing-content: 1rem;
+}
+
+@layer base {
+  body {
+    @apply m-0 p-0 overflow-hidden bg-black text-white font-sans;
+  }
+}
+
+.tv-turn-on {
+  animation: tv-turn-on 0.6s backwards;
+  transform-origin: center;
+}
+
+@keyframes tv-turn-on {
+  0% {
+    animation-timing-function: ease;
+    filter: brightness(10);
+    transform: scaleX(0) scaleY(0.005);
+  }
+  43.75% {
+    animation-timing-function: ease;
+    filter: brightness(10);
+    transform: scaleX(0.875) scaleY(0.005);
+  }
+  50% {
+    animation-timing-function: linear;
+    filter: brightness(10);
+    transform: scaleX(1) scaleY(0.005);
+  }
+  68.75% {
+    animation-timing-function: linear;
+    filter: brightness(1);
+    transform: scaleX(1) scaleY(0.475);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.header-gradient {
+  background-image: linear-gradient(135deg, transparent 75%, var(--color-twc-purple) 75%), linear-gradient(to bottom, var(--color-twc-orange), var(--color-twc-purple));
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+  z-index: 50;
+}
